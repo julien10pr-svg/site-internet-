@@ -2327,3 +2327,13 @@ th {
     justify-self:center;
   }
 }
+
+
+/* Coaching basket : informations de groupe présentées en cartes */
+.basket-group-section{max-width:1040px!important}
+.basket-group-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;text-align:left}
+.basket-group-card{min-width:0;padding:1.35rem;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 10px 24px rgba(20,23,28,.055);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.basket-group-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--a) 42%,var(--line));box-shadow:0 16px 30px rgba(20,23,28,.1)}
+.basket-group-card>span{display:inline-block;margin-bottom:.65rem;color:var(--a);font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.basket-group-card p{max-width:none;margin:0;color:var(--ink);font-size:1rem;line-height:1.55}
+@media(max-width:720px){.basket-group-grid{grid-template-columns:1fr;gap:.7rem}.basket-group-card{padding:1rem}.basket-group-card:hover{transform:none}}
