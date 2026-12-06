@@ -190,7 +190,7 @@ const TIMELINE=[
 ];
 
 let content={...C}, offers=DEF_OFFERS, reviews=[], photos={}, user=null;
-const unfinishedKeys=new Set(['phys.vision','phys.needs','phys.testing','phys.nutrition','ment.vision','ment.goals','ment.format','bask.fund',']);
+const unfinishedKeys=new Set(['phys.vision','phys.needs','phys.testing','phys.nutrition','ment.vision','ment.goals','ment.format','bask.fund']);
 const t=k=>{const value=content[k]??C[k]??'';return unfinishedKeys.has(k)&&/^\s*\[[^\]]+\]\s*$/.test(value)?(C[k]??''):value};
 
 const CONTENT_BLOCKS={
