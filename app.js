@@ -410,7 +410,7 @@ ${blocks.map(([heading,key,kind])=>`<section class="service-content-section rv">
 ${supporting.map(([titleKey,k])=>`<section class="service-note-section rv ${id==='basket'&&k==='bask.groups'?'basket-group-section':''}"><h2>${esc(t(titleKey))}</h2>${id==='basket'&&k==='bask.groups'?'<div class="basket-group-grid"><article class="basket-group-card"><span>Effectif</span><p>Les petits groupes sont limités à 4 personnes.</p></article><article class="basket-group-card"><span>Tarif</span><p>Le tarif par personne diminue avec la taille du groupe.</p></article><article class="basket-group-card"><span>Réservation</span><p>Le groupe se réserve ensemble.</p></article></div>':`<div>${rich(t(k))}</div>`}</section>`).join('')}
 <section class="rv"><h2>${esc(t('title.service.offers'))}</h2><div class="grid">${o.map(x=>`<div class="box"><h3>${esc(x.label)}</h3><div class="price">${eur(x.price_cents)}</div><p>${tbd(x.detail||'')}</p></div>`).join('')}</div>
 <p class="note" style="margin-top:1rem">${DUR}</p><p>${esc(t('loyalty'))}</p><p>${tbd(t('pay.text'))}</p></section>
-<section id="resa" class="rv"><h2>${esc(t('title.service.booking'))}</h2><div id="booking"></div></section></div>`
+<section id="resa" class="rv"><h2>${esc(t('title.service.booking'))}</h2>${id==='basket'?'<p class="group-booking-note">Séances en petit groupe : une réservation pour tous.</p>':''}<div id="booking"></div></section></div>`
 },
 about(){
  return `<div class="shero about-hero rv"><div class="wrap"><h1>${esc(t('title.about.page'))}</h1></div></div><section class="timeline-section wrap" aria-label="Frise chronologique de mon parcours"><div class="timeline" data-timeline><div class="timeline-rail" aria-hidden="true"></div>${TIMELINE.map((item,index)=>`<article class="timeline-item rv tone-${item.tone} ${index%2?'timeline-left':'timeline-right'}" style="--step:${index}" aria-label="${esc(item.year)} — ${esc(item.chapter)}"><div class="timeline-node" aria-hidden="true"></div><div class="timeline-card"><div class="timeline-card-top"><p class="timeline-year">${esc(item.year)}</p></div><div class="timeline-events">${item.events.map((event,eventIndex)=>`<div class="timeline-event" style="--event-step:${eventIndex}"><div class="timeline-event-copy"><span class="timeline-label">${esc(event.label)}</span><h3>${esc(t(event.titleKey||'title.timeline.'+(TIMELINE.slice(0,index).reduce((sum,item)=>sum+item.events.filter(event=>!event.titleKey).length,0)+item.events.slice(0,eventIndex).filter(event=>!event.titleKey).length)))}</h3><p>${esc(event.detail)}</p></div></div>`).join('')}</div></div></article>`).join('')}</div></section>`
@@ -453,7 +453,7 @@ function booking(id){
    return
   }
   box.innerHTML=`<div class="slots">${list.map(s=>`<button class="slot" aria-pressed="false" data-id="${s.id}" data-r="${s.remaining}">${fmt(s.starts_at)}<br><small>${s.duration_min} min · ${s.remaining} place${s.remaining>1?'s':''}</small></button>`).join('')}</div>
-  <form id="bf" hidden><label>Offre<select name="offer" required>${o.map(x=>`<option value="${x.id}" data-p="${x.participants}">${esc(x.label)} — ${eur(x.price_cents)}</option>`).join('')}</select></label><p class="group-booking-note" id="group-booking-note" hidden>Une réservation pour tous.</p>
+  <form id="bf" hidden><label>Offre<select name="offer" required>${o.map(x=>`<option value="${x.id}" data-p="${x.participants}">${esc(x.label)} — ${eur(x.price_cents)}</option>`).join('')}</select></label>
   <label>Prénom<input name="first" required maxlength="80" autocomplete="given-name"></label><label>Nom<input name="last" required maxlength="80" autocomplete="family-name"></label>
   <label>E-mail<input name="email" type="email" required autocomplete="email"></label><label>Téléphone (facultatif)<input name="phone" type="tel" autocomplete="tel"></label>
   <label class="chk"><input type="checkbox" name="minor"> <span>Le participant est mineur</span></label>
@@ -462,9 +462,6 @@ function booking(id){
   <p class="note">La demande est enregistrée avec le statut « en attente ». Aucun paiement en ligne n’est proposé pour l’instant. ${DUR}</p>
   <button class="btn" style="background:var(--a)">Envoyer la demande</button><div id="res" role="status"></div></form>`;
   const f=$('#bf');
-  const groupNote=$('#group-booking-note',f);
-  const updateGroupBookingNote=()=>{const selected=f.offer.options[f.offer.selectedIndex];groupNote.hidden=id!=='basket'||!selected||+selected.dataset.p<=1};
-  f.offer.addEventListener('change',updateGroupBookingNote);
   box.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{
    box.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));
    b.setAttribute('aria-pressed','true');
@@ -472,7 +469,6 @@ function booking(id){
    f.hidden=false;
    [...f.offer.options].forEach(op=>op.disabled=+op.dataset.p>+b.dataset.r);
    f.offer.selectedIndex=[...f.offer.options].findIndex(op=>!op.disabled)
-   updateGroupBookingNote()
   });
   f.minor.onchange=()=>$('#g').hidden=!f.minor.checked;
   f.onsubmit=async e=>{
