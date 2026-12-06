@@ -453,7 +453,7 @@ function booking(id){
    return
   }
   box.innerHTML=`<div class="slots">${list.map(s=>`<button class="slot" aria-pressed="false" data-id="${s.id}" data-r="${s.remaining}">${fmt(s.starts_at)}<br><small>${s.duration_min} min · ${s.remaining} place${s.remaining>1?'s':''}</small></button>`).join('')}</div>
-  <form id="bf" hidden><label>Offre<select name="offer" required>${o.map(x=>`<option value="${x.id}" data-p="${x.participants}">${esc(x.label)} — ${eur(x.price_cents)}</option>`).join('')}</select></label>
+  <form id="bf" hidden><label>Offre<select name="offer" required>${o.map(x=>`<option value="${x.id}" data-p="${x.participants}">${esc(x.label)} — ${eur(x.price_cents)}</option>`).join('')}</select></label><p class="group-booking-note" id="group-booking-note" hidden>Une réservation pour tous.</p>
   <label>Prénom<input name="first" required maxlength="80" autocomplete="given-name"></label><label>Nom<input name="last" required maxlength="80" autocomplete="family-name"></label>
   <label>E-mail<input name="email" type="email" required autocomplete="email"></label><label>Téléphone (facultatif)<input name="phone" type="tel" autocomplete="tel"></label>
   <label class="chk"><input type="checkbox" name="minor"> <span>Le participant est mineur</span></label>
@@ -462,6 +462,9 @@ function booking(id){
   <p class="note">La demande est enregistrée avec le statut « en attente ». Aucun paiement en ligne n’est proposé pour l’instant. ${DUR}</p>
   <button class="btn" style="background:var(--a)">Envoyer la demande</button><div id="res" role="status"></div></form>`;
   const f=$('#bf');
+  const groupNote=$('#group-booking-note',f);
+  const updateGroupBookingNote=()=>{const selected=f.offer.options[f.offer.selectedIndex];groupNote.hidden=id!=='basket'||!selected||+selected.dataset.p<=1};
+  f.offer.addEventListener('change',updateGroupBookingNote);
   box.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{
    box.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));
    b.setAttribute('aria-pressed','true');
@@ -469,6 +472,7 @@ function booking(id){
    f.hidden=false;
    [...f.offer.options].forEach(op=>op.disabled=+op.dataset.p>+b.dataset.r);
    f.offer.selectedIndex=[...f.offer.options].findIndex(op=>!op.disabled)
+   updateGroupBookingNote()
   });
   f.minor.onchange=()=>$('#g').hidden=!f.minor.checked;
   f.onsubmit=async e=>{
