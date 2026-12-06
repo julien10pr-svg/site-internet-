@@ -2342,3 +2342,10 @@ th {
 /* Note affichée pour les offres de basket réservées à plusieurs */
 .group-booking-note{margin:.65rem 0 0;padding:.8rem 1rem;border:1px solid color-mix(in srgb,var(--a) 24%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--a) 9%,white);color:var(--ink);font-weight:700;line-height:1.45}
 .group-booking-note[hidden]{display:none}
+
+
+/* Basket offers: a balanced four-card row on wide screens */
+.service-page>section.basket-offers-section{max-width:1120px!important}
+.basket-offer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.service-page>section.basket-offers-section{max-width:760px!important}.basket-offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.service-page>section.basket-offers-section{max-width:100%!important}.basket-offer-grid{grid-template-columns:1fr}}
