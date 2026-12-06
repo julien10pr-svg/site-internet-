@@ -36,7 +36,6 @@ const C={
 'ment.format':'Les séances sont individuelles et s’adaptent au rythme, aux objectifs et aux contraintes de la personne. Chaque séance se termine par des repères à réinvestir dans la pratique.',
 'bask.intro':'Du joueur débutant à celle ou celui qui vise une progression importante, par exemple une entrée au CREPS : un coaching adapté au niveau, aux objectifs et au profil.',
 'bask.fund':'Travail des fondamentaux individuels : appuis, maniement, passe, finition, tir et lecture du jeu. Les contenus sont adaptés au poste, au niveau et aux situations rencontrées.',
-'bask.shoot':'Le travail du tir associe repères techniques, répétitions de qualité et prises d’information. Les exercices évoluent progressivement vers des situations proches du jeu.',
 'bask.levels':'Chaque séance s’adapte au niveau, aux objectifs et au profil du joueur ou de la joueuse.',
 'bask.groups':'Les petits groupes sont limités à 4 personnes. Le tarif par personne diminue avec la taille du groupe, et le groupe se réserve ensemble.',
 'clubs.intro':'Des interventions adaptées aux clubs sportifs, quel que soit le sport, et aux entreprises : préparation physique et mentale, formation des staffs, cohésion d’équipe et bien-être.',
@@ -192,7 +191,7 @@ const TIMELINE=[
 ];
 
 let content={...C}, offers=DEF_OFFERS, reviews=[], photos={}, user=null;
-const unfinishedKeys=new Set(['phys.vision','phys.needs','phys.testing','phys.nutrition','ment.vision','ment.goals','ment.format','bask.fund','bask.shoot']);
+const unfinishedKeys=new Set(['phys.vision','phys.needs','phys.testing','phys.nutrition','ment.vision','ment.goals','ment.format','bask.fund',']);
 const t=k=>{const value=content[k]??C[k]??'';return unfinishedKeys.has(k)&&/^\s*\[[^\]]+\]\s*$/.test(value)?(C[k]??''):value};
 
 const CONTENT_BLOCKS={
@@ -221,9 +220,9 @@ const CONTENT_BLOCKS={
  'bask.fundamentals':[
   {title:'Appuis et équilibre',text:'Gagner en stabilité, démarrer efficacement et changer de direction avec maîtrise.'},
   {title:'Maniement de balle',text:'Développer la dextérité et garder le contrôle du ballon sous différentes contraintes.'},
-  {title:'Passe et réception',text:'Améliorer la précision, le timing et l’enchaînement avec le déplacement.'},
   {title:'Finition',text:'Varier les finitions près du cercle et choisir une réponse adaptée à la défense.'},
   {title:'Tir',text:'Construire une gestuelle régulière et travailler la prise d’information avant le tir.'},
+  {title:'Passe et réception',text:'Améliorer la précision, le timing et l’enchaînement avec le déplacement.'},
   {title:'Lecture du jeu',text:'Lire les espaces, les partenaires et les défenseurs pour décider plus vite.'}
  ],
  'bask.steps':[
@@ -405,11 +404,11 @@ service(id){
  const s=SV[id],o=offers.filter(x=>x.service===id);
  const blocks=SERVICE_BLOCK_SECTIONS[id]||[];
  const leadKey=id==='mentale'?'ment.vision':id==='physique'?'phys.vision':'bask.fund';
- const supporting=id==='mentale'?[['title.service.mentale.support','ment.format']]:id==='physique'?[['title.service.physique.support1','phys.testing'],['title.service.physique.support2','phys.nutrition']]:[['title.service.basket.support1','bask.shoot'],['title.service.basket.support2','bask.levels'],['title.service.basket.support3','bask.groups']];
+ const supporting=id==='mentale'?[['title.service.mentale.support','ment.format']]:id==='physique'?[['title.service.physique.support1','phys.testing'],['title.service.physique.support2','phys.nutrition']]:[['title.service.basket.support2','bask.levels'],['title.service.basket.support3','bask.groups']];
  return `<div class="shero rv"><div class="wrap"><h1>${esc(t('title.category.'+id))}</h1><p>${esc(t(s.k+'.intro'))}</p><a class="btn" style="background:var(--a)" href="#/${id}#resa" data-resa>Réserver un créneau</a></div></div>
 <div class="wrap service-page"><section class="service-intro rv"><span class="eyebrow">${esc(s.name)}</span><h2>${esc(t('title.service.'+id+'.intro'))}</h2>${rich(t(leadKey))}</section>
 ${blocks.map(([heading,key,kind])=>`<section class="service-content-section rv"><header><span class="eyebrow">${kind==='steps'?(id==='mentale'?'UN PARCOURS ÉVOLUTIF':'LA DÉMARCHE'):key==='ment.tools'?'EXEMPLES D’OUTILS':'LES AXES DE TRAVAIL'}</span><h2>${esc(heading)}</h2>${id==='mentale'&&key==='ment.steps'?'<p class="service-section-note">Ces étapes structurent le suivi ; elles ne correspondent pas à quatre séances fixes.</p>':''}</header>${blockCards(key,kind)}</section>`).join('')}
-${supporting.map(([titleKey,k])=>`<section class="service-note-section rv"><h2>${esc(t(titleKey))}</h2><div>${rich(t(k))}</div></section>`).join('')}
+${supporting.map(([titleKey,k])=>`<section class="service-note-section rv ${id==='basket'&&k==='bask.groups'?'basket-group-section':''}"><h2>${esc(t(titleKey))}</h2>${id==='basket'&&k==='bask.groups'?'<div class="basket-group-grid"><article class="basket-group-card"><span>Effectif</span><p>Les petits groupes sont limités à 4 personnes.</p></article><article class="basket-group-card"><span>Tarif</span><p>Le tarif par personne diminue avec la taille du groupe.</p></article><article class="basket-group-card"><span>Réservation</span><p>Le groupe se réserve ensemble.</p></article></div>':`<div>${rich(t(k))}</div>`}</section>`).join('')}
 <section class="rv"><h2>${esc(t('title.service.offers'))}</h2><div class="grid">${o.map(x=>`<div class="box"><h3>${esc(x.label)}</h3><div class="price">${eur(x.price_cents)}</div><p>${tbd(x.detail||'')}</p></div>`).join('')}</div>
 <p class="note" style="margin-top:1rem">${DUR}</p><p>${esc(t('loyalty'))}</p><p>${tbd(t('pay.text'))}</p></section>
 <section id="resa" class="rv"><h2>${esc(t('title.service.booking'))}</h2><div id="booking"></div></section></div>`
@@ -591,8 +590,7 @@ async function tContent(el){
   'ment.format':'Format des séances mentales',
   'bask.intro':'Introduction basket',
   'bask.fund':'Fondamentaux basket',
-  'bask.shoot':'Travail du tir',
-  'bask.levels':'Niveaux et suivi basket',
+    'bask.levels':'Niveaux et suivi basket',
   'bask.groups':'Séances en groupe',
   'clubs.intro':'Introduction Clubs et Entreprises',
   'clubs.players':'Joueurs et joueuses',
