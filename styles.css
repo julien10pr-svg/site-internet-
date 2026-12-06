@@ -2337,3 +2337,8 @@ th {
 .basket-group-card>span{display:inline-block;margin-bottom:.65rem;color:var(--a);font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
 .basket-group-card p{max-width:none;margin:0;color:var(--ink);font-size:1rem;line-height:1.55}
 @media(max-width:720px){.basket-group-grid{grid-template-columns:1fr;gap:.7rem}.basket-group-card{padding:1rem}.basket-group-card:hover{transform:none}}
+
+
+/* Note affichée pour les offres de basket réservées à plusieurs */
+.group-booking-note{margin:.65rem 0 0;padding:.8rem 1rem;border:1px solid color-mix(in srgb,var(--a) 24%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--a) 9%,white);color:var(--ink);font-weight:700;line-height:1.45}
+.group-booking-note[hidden]{display:none}
